@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny Moon | متجر الأساور والخرز</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpeg" alt="Sunny Moon Logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="cart" class="cart">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-cart-btn" onclick="toggleCart()">✖</button>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            الإجمالي: <span id="total-price">0</span> ر.س
+        </div>
+        <button class="checkout-btn" onclick="checkoutAlert()">إتمام الشراء</button>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Sunny Moon</h1>
+            <p>حيث تلتقي طاقة الشمس بهدوء القمر في تفاصيل الخرز</p>
+            <a href="#products" class="btn">تسوقي الآن</a>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <h2>قصتنا</h2>
+        <div class="about-box">
+            <p class="tagline">Warm like the sun, calm like the moon ☀️🌑</p>
+            <p class="description">
+                قطعنا مصنوعة بشغف وحب، حيث نستمد إلهامنا من التقاء الشمس والقمر لنقدم لكم تصاميم فريدة تجمع بين الدفء والهدوء والأناقة.
+            </p>
+        </div>
+    </section>
+    
+    <section class="products-section" id="products">
+        <h2>مجموعتنا الفريدة</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="h1.jpeg" alt="أسوارة - سلسال موديل 4">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">أسوارة - سلسال </h3>
+                    <div class="product-price">4 ر.س</div>
+                    <button class="add-to-cart" onclick="addToCart('أسوارة - سلسال (موديل 4)', 4)">إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="h2.jpeg" alt="أسوارة - سلسال موديل 3">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">أسوارة - سلسال </h3>
+                    <div class="product-price">3 ر.س</div>
+                    <button class="add-to-cart" onclick="addToCart('أسوارة - سلسال (موديل 3)', 3)">إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="h3.jpeg" alt="أسوارة - خاتم موديل 6">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">أسوارة - خاتم </h3>
+                    <div class="product-price">6 ر.س</div>
+                    <button class="add-to-cart" onclick="addToCart('أسوارة - خاتم (موديل 6)', 6)">إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="h4.jpeg" alt="أسوارة - سلسال موديل 7">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">أسوارة - سلسال </h3>
+                    <div class="product-price">7 ر.س</div>
+                    <button class="add-to-cart" onclick="addToCart('أسوارة - سلسال (موديل 7)', 7)">إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="h5.jpeg" alt="أسوارة مع إضافة خرز مميز">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">أسوارة مع إضافة خرز مميز</h3>
+                    <div class="product-price">9 ر.س</div>
+                    <button class="add-to-cart" onclick="addToCart('أسوارة مع إضافة خرز مميز', 9)">إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="h6.jpeg" alt="تصميم خاص أو أسوارة خيط">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">تصميم خاص أو أسوارة خيط</h3>
+                    <div class="product-price">10 ر.س</div>
+                    <button class="add-to-cart" onclick="addToCart('تصميم خاص أو أسوارة خيط', 10)">طلب تصميم</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © Sunny Moon 2026</p>
+    </footer>
+
+    <script>
+        // مصفوفة لتخزين عناصر السلة
+        let cartItems = [];
+        let totalPrice = 0;
+
+        // وظيفة فتح وإغلاق السلة الجانبية
+        function toggleCart() {
+            const cartElement = document.getElementById('cart');
+            cartElement.classList.toggle('active');
+        }
+
+        // وظيفة إضافة المنتجات إلى السلة
+        function addToCart(productName, price) {
+            // إضافة المنتج للمصفوفة
+            cartItems.push({ name: productName, price: price });
+            // تحديث الإجمالي الكلي للأصعار
+            totalPrice += price;
+            
+            // تحديث واجهة المستخدم
+            updateCartUI();
+
+            // فتح السلة تلقائياً عند إضافة منتج لتنبيه المستخدم
+            const cartElement = document.getElementById('cart');
+            if (!cartElement.classList.contains('active')) {
+                cartElement.classList.add('active');
+            }
+        }
+
+        // وظيفة حذف منتج معين من السلة
+        function removeFromCart(index) {
+            // خصم سعر المنتج المحذوف من الإجمالي
+            totalPrice -= cartItems[index].price;
+            // إزالة المنتج من المصفوفة بالاعتماد على رقمه (Index)
+            cartItems.splice(index, 1);
+            
+            // إعادة تحديث واجهة السلة
+            updateCartUI();
+        }
+
+        // وظيفة تحديث السلة والعداد في الصفحة
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCountElement = document.getElementById('cart-count');
+            const totalPriceElement = document.getElementById('total-price');
+
+            // تحديث عدد العناصر في شارة الهيدر
+            cartCountElement.innerText = cartItems.length;
+            // تحديث نص السعر الإجمالي
+            totalPriceElement.innerText = totalPrice;
+
+            // مسح العناصر القديمة لإعادة بنائها
+            cartItemsContainer.innerHTML = '';
+
+            if (cartItems.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#888; margin:20px 0;">السلة فارغة حالياً</p>';
+                return;
+            }
+
+            // بناء عناصر السلة الحالية
+            cartItems.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('cart-item');
+                itemElement.innerHTML = `
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <span>${item.price} ر.س</span>
+                    </div>
+                    <button onclick="removeFromCart(${index})">حذف</button>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+        }
+
+        // وظيفة إتمام الشراء التجريبية
+        function checkoutAlert() {
+            if (cartItems.length === 0) {
+                alert('سلتك فارغة! يرجى إضافة منتجات أولاً.');
+            } else {
+                alert(`شكراً لطلبك من Sunny Moon! إجمالي حسابك هو: ${totalPrice} ر.س`);
+                // تفريغ السلة بعد الشراء
+                cartItems = [];
+                totalPrice = 0;
+                updateCartUI();
+                toggleCart();
+            }
+        }
+    </script>
+</body>
+</html>
